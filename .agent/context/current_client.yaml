@@ -1,0 +1,31 @@
+# Current Client Context
+# This file tells the AI which client and mode it's operating in.
+
+client: holihealth
+source_dialect: mysql
+local_dialect: duckdb
+
+mode: local_analytics  # Options: schema_research | local_analytics
+
+# Connection info (non-sensitive)
+source_db: holihealth
+source_tables_count: 38
+source_fact_table: reports
+source_row_count: 766691
+
+# Key tables for this client
+key_tables:
+  - reports        # FACT — all task completion events
+  - sites          # DIM — warehouse names
+  - statuses       # DIM — status labels (9 values)
+  - zones          # DIM — geographic zones (4)
+  - users          # DIM — user names, emails, roles
+  - check_list_tasks  # DIM — task definitions with frequency
+  - module_site_email_mappings  # MAP — email routing
+  - auto_mailers   # MAP — auto-mailer config
+
+# Known gotchas
+gotchas:
+  - "reports.date is VARCHAR, not DATE — use STR_TO_DATE() in MySQL, cast in DuckDB"
+  - "reports.status is INT — JOIN to statuses table for labels"
+  - "reports.reviewer is JSON — use JSON_EXTRACT() or parse after fetch"

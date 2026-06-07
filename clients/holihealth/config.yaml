@@ -1,0 +1,50 @@
+# Holihealth — Client Configuration
+
+client_name: Holihealth
+description: Warehouse management audit system for Holisol
+
+# --- Source Database ---
+source:
+  dialect: mysql
+  ssh_required: true
+  database: holihealth
+  # Credentials loaded from .env (never stored here)
+
+# --- Fact Table ---
+fact_table: reports
+date_column: date          # VARCHAR — needs STR_TO_DATE()
+fallback_date: created_at  # TIMESTAMP — reliable fallback
+id_column: id
+
+# --- Status Mapping ---
+# reports.status (INT) → statuses.status (TEXT)
+status_buckets:
+  completed: [4, 5]     # Completed, Approved
+  pending: [1, 2, 3]    # Pending, In Progress, Under Review
+  failed: [6, 7, 8, 9]  # Rejected, Failed, Escalated, Critical
+
+# --- Email Recipients ---
+email:
+  # Dynamic: loaded from module_site_email_mappings table
+  # Static fallback:
+  default_to:
+    - admin@holisol.com
+  default_cc: []
+
+# --- Scheduler ---
+schedules:
+  daily_pulse:
+    query: queries/daily_pulse.sql
+    cron: "0 6 * * *"    # 6 AM daily
+    template: daily_pulse.html
+  weekly_report:
+    query: queries/weekly_report.sql
+    cron: "0 7 * * 1"    # 7 AM every Monday
+    template: weekly_summary.html
+
+# --- Frequency Definitions ---
+frequencies:
+  - daily
+  - weekly
+  - monthly
+  - yearly

@@ -1,0 +1,40 @@
+# Environment & Secrets
+.env
+*.pem
+*.ppk
+
+# Local databases
+local_db/*.duckdb
+local_db/*.sqlite
+local_db/*.db
+local_db/*.wal
+
+# Data lake (raw, clean, insights)
+data/raw/*
+data/clean/*
+data/insights/*
+!data/raw/.gitkeep
+!data/clean/.gitkeep
+!data/insights/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
